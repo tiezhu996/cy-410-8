@@ -43,7 +43,7 @@ class HeritageRepository:
                     params.append(value.strip())
                 else:
                     raise ValueError(f"不支持的查询条件: {expression}")
-            sql += " WHERE " + " OR ".join(clauses)
+            sql += " WHERE " + " AND ".join(clauses)
         if order_by:
             sql += f" ORDER BY {order_by}"
         if limit:
